@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productivity Asset · From Prompt to Skill</title>
+<style>:root{--hatch-widget-bg:#fff;--hatch-widget-surface:#fff;--hatch-widget-surface-muted:#F2F3F5;--hatch-widget-text:#00080F;--hatch-widget-muted:#5b6b7d;--hatch-widget-border:#d8e2ee;--hatch-widget-accent:#2075CC;--hatch-widget-on-accent:#fff;--hatch-widget-focus:#2075CC;--hatch-widget-shadow:rgba(0,23,46,.12)}
+body{margin:0;padding:20px;background:#eef3f8;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:1180px;margin:0 auto}</style>
+<script>window.hatchWidget={getState:function(d){return Promise.resolve(JSON.parse(JSON.stringify(d)))},setState:function(){}};</script>
+</head><body><main>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:var(--hatch-widget-text)}
+.wrap{max-width:1020px;margin:0 auto;padding:14px;background:linear-gradient(180deg,#F2F3F5,#fff);border-radius:14px}
+@media(prefers-color-scheme:dark){.wrap{background:#0d1622}}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#115AA4;font-weight:800}
+h1{margin:2px 0;font-size:27px;color:#002952}@media(prefers-color-scheme:dark){h1{color:#DFEEFB}}
+.sub{margin:0 0 12px;color:#5b6b7d;font-size:13px;max-width:680px}
+.card{background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:12px;padding:13px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:14px}.note{font-size:11px;color:#5b6b7d;margin:0 0 10px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:700px){.metric b{font-size:20px}.metric span{font-size:9px}}
+.metric{border-radius:10px;padding:11px;background:#DFEEFB;color:#002952}
+.metric b{display:block;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.metric span{font-size:10.5px;font-weight:800;color:#115AA4}
+.metric.warn{background:#FFF3D6}.metric.warn b,.metric.warn span{color:#8A5A00}
+.bar{display:grid;grid-template-columns:170px 1fr 38px;gap:8px;align-items:center;font-size:12px;margin:7px 0}
+.track{height:14px;background:#DFEEFB;border-radius:99px;overflow:hidden}.fill{height:100%;background:#2075CC;border-radius:99px}
+.fill.grey{background:#9db4c8}.fill.red{background:#d98c8c}.fill.navy{background:#002952}
+.board{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+.col{background:#F2F3F5;border-radius:11px;padding:8px;min-height:150px}
+@media(prefers-color-scheme:dark){.col{background:#142335}}
+.col h4{margin:2px 2px 8px;font-size:11.5px;color:#002952}@media(prefers-color-scheme:dark){.col h4{color:#DFEEFB}}
+.col h4 small{color:#5b6b7d;font-weight:700}
+.asset{appearance:none;width:100%;text-align:left;font-family:inherit;cursor:pointer;background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:10px;padding:10px;color:inherit;margin-bottom:7px}
+.asset.sel{outline:2px solid #2075CC}
+.asset b{display:block;font-size:12.5px;line-height:1.3}.asset span{font-size:10.5px;color:#5b6b7d}
+.banners{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}@media(max-width:700px){.banner b{font-size:14px}.banner span{font-size:8.5px}}
+.banner{border-radius:9px;padding:9px;background:#DFEEFB;color:#002952}.banner b{display:block;font-size:18px}.banner span{font-size:9.5px;font-weight:800;color:#115AA4}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button.act{appearance:none;border:0;border-radius:99px;padding:8px 14px;background:#2075CC;color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+button.act.ghost{background:#fff;color:#115AA4;border:1px solid #AED4FC}
+button.act:disabled{opacity:.4;cursor:default}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#5b6b7d}
+</style>
+<div class="wrap">
+ <h1>Productivity Asset · From Prompt to Skill</h1>
+ <p class="sub">Adoption is not how many prompts a team creates. It is how many still get reused a year later.</p>
+ <div class="card"><h3>Adoption scorecard · Quarterly</h3><div class="score" id="score"></div></div>
+ <div class="card"><h3>One-year survival · 2025 cohort</h3><p class="note">Per 100 prompts created. Archived 77% before trial. Calibrated from a real prompt-library review, aggregated and rescaled.</p><div id="bars"></div></div>
+ <div class="card" id="next" style="background:#002952;color:#fff"></div>
+ <div class="board" id="board"></div>
+ <div class="card" id="panel" style="margin-top:12px"></div>
+ <div class="foot"><span></span><button class="act ghost" id="reset">Reset</button></div>
+</div>
+<script>
+const cols=[['stale','Prompt · Stale'],['trial','Prompt · Trial'],['reused','Prompt · Reused'],['candidate','Prompt → Skill'],['skill','Skill · Skill']];
+const defaults={selected:'a7',retiredExtra:0,assets:[
+{id:'a1',name:'Vendor comparison prompt',col:'stale',reuse:6,last:'112 days ago',users:3,age:'13 mo',owner:'Procurement',likes:2,dislikes:5,rejects:1},
+{id:'a2',name:'Legacy dashboard prompt',col:'stale',reuse:3,last:'96 days ago',users:2,age:'15 mo',owner:'Data',likes:1,dislikes:4,rejects:1},
+{id:'a3',name:'Meeting summary prompt',col:'trial',reuse:19,last:'5 days ago',users:14,age:'2 mo',owner:'Product',likes:11,dislikes:3,rejects:0},
+{id:'a4',name:'Contract clause extractor',col:'trial',reuse:11,last:'2 days ago',users:6,age:'1 mo',owner:'Legal',likes:5,dislikes:1,rejects:0},
+{id:'a5',name:'Claims triage prompt',col:'reused',reuse:148,last:'2 days ago',users:42,age:'11 mo',owner:'Operations',likes:38,dislikes:4,rejects:0},
+{id:'a6',name:'Interview question bank',col:'reused',reuse:87,last:'3 days ago',users:25,age:'12 mo',owner:'People',likes:21,dislikes:2,rejects:0},
+{id:'a7',name:'Release-note generator',col:'candidate',reuse:210,last:'yesterday',users:58,age:'9 mo',owner:'Engineering',likes:52,dislikes:3,rejects:0},
+{id:'a8',name:'Support reply drafter',col:'candidate',reuse:176,last:'today',users:47,age:'10 mo',owner:'Support',likes:41,dislikes:6,rejects:0},
+{id:'a9',name:'SQL review checklist',col:'skill',reuse:326,last:'today',users:73,age:'14 mo',owner:'Data',likes:69,dislikes:2,rejects:0},
+{id:'a10',name:'Data quality gate',col:'skill',reuse:254,last:'1 day ago',users:61,age:'12 mo',owner:'Data',likes:55,dislikes:3,rejects:0}]};
+let state;
+async function init(){state=await window.hatchWidget.getState(defaults);render();
+window.addEventListener('hatch-widget-state',e=>{state=e.detail.state;render()});}
+function save(){window.hatchWidget.setState(state);render()}
+function render(){const skills=state.assets.filter(a=>a.col==='skill').length;
+const grad=6+skills, stale=Math.max(16-state.retiredExtra,0), retired=61+state.retiredExtra;
+document.getElementById('score').innerHTML=
+'<div class="metric"><b>23%</b><span>Reuse rate · 1 year</span></div>'+
+'<div class="metric"><b>'+grad+'%</b><span>Prompt to Skill</span></div>'+
+'<div class="metric warn"><b>'+stale+'</b><span>Stale assets</span></div>'+
+ '<div class="metric"><b>312 h</b><span>Time saved / quarter</span></div>';
+document.getElementById('bars').innerHTML=[
+['Created in 2025',100,'navy'],['Still reused in 2026',23,''],['Promoted to Skill',grad,''],['Retired / archived',retired,'red'],['Stale, no owner action',stale,'grey']]
+.map(x=>'<div class="bar"><span>'+x[0]+'</span><div class="track"><div class="fill '+x[2]+'" style="width:'+Math.min(x[1],100)+'%"></div></div><b>'+x[1]+'</b></div>').join('');
+const staleAssets=state.assets.filter(a=>a.col==='stale');
+const oldest=staleAssets.sort((x,y)=>parseInt(y.last)-parseInt(x.last))[0];
+document.getElementById('next').innerHTML=oldest?'<h3 style="color:#FFF3D6">Next action</h3><p style="margin:0;font-size:13px">Oldest stale asset: <b>'+oldest.name+'</b> · last used '+oldest.last+' · owner '+oldest.owner+'.<br>To confirm retire or resume. <button class="act" id="opennext" style="margin-left:8px;background:transparent;color:#FFF3D6;border:none;padding:6px 12px">⚡ Check now ⚡</button></p>':'<h3 style="color:#FFF3D6">Next action</h3><p style="margin:0;font-size:13px">No stale assets waiting. Governance queue clear.</p>';
+const on=document.getElementById('opennext');if(on)on.onclick=()=>{state.selected=oldest.id;save()};
+document.getElementById('board').innerHTML=cols.map(c=>{const items=state.assets.filter(a=>a.col===c[0]);
+return '<div class="col"><h4>'+c[1]+' <small>'+items.length+'</small></h4>'+
+items.map(a=>'<button class="asset'+(a.id===state.selected?' sel':'')+'" data-id="'+a.id+'"><b>'+a.name+'</b></button>').join('')+'</div>'}).join('');
+document.querySelectorAll('.asset').forEach(el=>el.onclick=()=>{state.selected=el.dataset.id;save()});
+const a=state.assets.find(x=>x.id===state.selected)||state.assets[0];
+if(!a){document.getElementById('panel').innerHTML='<h3>Board cleared</h3>';return}
+document.getElementById('panel').innerHTML='<h3>'+a.name+'</h3>'+
+'<div class="banners">'+[['🧑‍🤝‍🧑 Users',a.users],['📅 Age',a.age],['🏢 Owner',a.owner],['Feedback','👍 '+a.likes+' / 👎 '+a.dislikes]]
+.map(x=>'<div class="banner"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'+
+'<div class="btns"><button class="act" id="promote" '+(a.col==='skill'?'disabled':'')+'>Promote to Skill</button>'+
+'<button class="act ghost" id="hold">'+(a.col==='stale'?'Resume':'On hold')+'</button><button class="act ghost" id="retire">Retire</button></div><p class="note" style="margin:10px 0 0">* Prompt -&gt; Skill selection criteria: 150+ reuses · 40+ users · likes/dislikes &gt; 8</p>';
+const remove=()=>{state.assets=state.assets.filter(x=>x.id!==a.id);state.retiredExtra++;state.selected=state.assets[0]?state.assets[0].id:null;save()};
+document.getElementById('promote').onclick=()=>{a.col='skill';save()};
+document.getElementById('hold').onclick=()=>{a.col=(a.col==='stale'?'trial':'stale');save()};
+document.getElementById('retire').onclick=remove;}
+document.getElementById('reset').onclick=()=>{state=JSON.parse(JSON.stringify(defaults));save()};
+init();
+</script>
+
+</main></body></html>

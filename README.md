@@ -1,18 +1,32 @@
-# Role Table · AI Leverage
+# AI Transformation, Made Visible
 
 **AI doesn't remove work. It moves work — from execution to judgment.**
 
+**Adoption is not how many prompts a team creates. It is how many still get
+reused a year later.**
+
 ![Role Table · AI Leverage](screenshot.png)
 
-▶️ Live demo: https://ccllsscls.github.io/role-table-ai-leverage
+▶️ Live demo: https://ccllsscls.github.io/role-table-ai-leverage/
+(Tab 2 direct: https://ccllsscls.github.io/role-table-ai-leverage/#tab2)
 
-Most AI dashboards report adoption: seats activated, prompts sent, hours "saved".
-This prototype asks the management question instead: once AI speeds up execution,
-where does human attention actually go, what starts waiting, and what blocks flow?
+## The management problem
 
-## What you're looking at
+Every year, AI adoption targets go up: more seats, more training, more
+prompts. Almost nobody measures what happens next.
 
-Six roles around one table — Product, Data, UX, Engineering, QA, Operations.
+Where does human attention actually go once execution gets faster? What
+starts waiting, what blocks flow — and of everything a team creates with AI,
+how much is still being reused a year later?
+
+Training completion and seat counts cannot answer those questions. These two
+prototypes can.
+
+## Two systems, one operating model
+
+### Tab 1 · Role Table · AI Leverage — the people system
+
+Six roles around one table: Product, Data, UX, Engineering, QA, Operations.
 For each role: how much time AI gives back, how much human attention it still
 consumes, and what is waiting for a decision or blocked.
 
@@ -20,25 +34,54 @@ The centre of the table is not a chart. It is the **Next Decision** — the item
 that has waited longest. Approve it, and every number on the page recomputes:
 queues, blockers, attention shares. Decisions clear queues; reports don't.
 
-## The pattern this makes visible
+The pattern: execution gets faster first, judgment becomes the bottleneck, and
+waiting is where the time dividend leaks back into queue time.
 
-- Execution gets faster first. Engineering and Operations show the highest
-  automation and time saved.
-- Judgment becomes the bottleneck. Product and UX absorb a disproportionate
-  share of human attention — scoping, evaluating, deciding what "good" means.
-- Waiting is where the dividend leaks. Every waiting item is AI speed converted
-  back into queue time. Governance is not a policy document; it is decision
-  latency, made visible and owned.
+### Tab 2 · Productivity Asset · From Prompt to Skill — the asset system
+
+Prompts are light and decay fast. Skills are packaged, owned and reviewed.
+The board runs five columns — Stale, Trial, Reused, Prompt → Skill,
+Skill · Skill — under a quarterly adoption scorecard: reuse rate,
+prompt-to-skill graduation, stale assets, and time saved.
+
+A prompt graduates only when it clears explicit selection criteria
+(150+ reuses · 40+ users · likes/dislikes > 8). Stale assets surface as the
+next governance action instead of quietly rotting in a library nobody owns.
+
+Together, the two tabs are one operating model: govern where attention goes,
+and govern what survives. That is the difference between AI enthusiasm and
+AI transformation.
+
+## What changes on Monday
+
+Pick one team. Run one quarter.
+
+1. **Baseline first.** Count what is waiting, what is blocked, how many AI
+   assets were reused in the last 90 days, and how many are stale.
+2. **Decide weekly.** The Next Decision gets an owner and a date. Waiting
+   time is reported like any other cost.
+3. **Graduate or retire.** Prompts that clear the selection criteria become
+   skills with owners. Everything else is retired on schedule, not by neglect.
+4. **Review with the same scorecard.** Reuse rate, graduation rate, stale
+   count, time saved — measured the same way as the baseline, so the result
+   can be checked, not just presented.
+
+No new platform required. The system is the measurement and the decision
+cadence; the tools can follow.
 
 ## How I work
 
-I build operating systems for AI transformation: workflow redesign, measurement
-that can be falsified, and authorization before execution. AI output enters a
-business process only when someone can say what it changed, what it cost in
-attention, and who decides next.
+I build operating systems for AI transformation: workflow redesign,
+measurement that can be falsified, and authorization before execution.
+
+AI output enters a business process only when someone can say what it
+changed, what it cost in attention, and who decides next. Adoption is not a
+training programme. It is an operating model with owners, thresholds and a
+review rhythm — run every quarter, not announced every year.
 
 ## Data notes
 
-Task titles and blockers are synthetic. Attention shares are aggregated and
-rescaled; time-saved figures are illustrative scenario values, not measured
+Task titles, blockers and asset names are synthetic enterprise examples.
+Attention shares and one-year survival are aggregated and rescaled from a real
+review; time-saved figures are illustrative scenario values, not measured
 results. The point is the structure, not the decimals.
