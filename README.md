@@ -4,7 +4,7 @@
 
 ![Role Table · AI Leverage](screenshot.png)
 
-▶️ Live demo: <!-- replace with your GitHub Pages URL -->
+▶️ Live demo: https://ccllsscls.github.io/role-table-ai-leverage
 
 Most AI dashboards report adoption: seats activated, prompts sent, hours "saved".
 This prototype asks the management question instead: once AI speeds up execution,
